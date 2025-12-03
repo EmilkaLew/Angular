@@ -1,0 +1,16 @@
+
+<div class="list-box">
+  <h3>Lista elementów</h3>
+
+  <input #itemInput type="text" placeholder="Wpisz tekst" />
+  <button (click)="addItem(itemInput.value); itemInput.value = ''">
+    Dodaj
+  </button>
+
+  <ul>
+    <li *ngFor="let item of items; index as i">
+      {{ item }}
+      <a href="" (click)="removeItem(i); $event.preventDefault()">usuń</a>
+    </li>
+  </ul>
+</div>
